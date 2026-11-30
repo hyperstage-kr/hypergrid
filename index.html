@@ -21,7 +21,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--blue);text-decoration:none}
 a:hover{text-decoration:underline}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(22px,4vw)}
 nav{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid #1d1d1f}
 nav .wrap{display:flex;align-items:center;gap:28px;height:52px}
@@ -92,9 +92,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <nav><div class="wrap">
   <span class="brand">HYPERGRID<small>by HYPERSTAGE</small></span>
   <div class="links">
-    <a class="opt" href="#live">라이브</a>
-    <a class="opt" href="#edit">편집</a>
-    <a class="opt" href="#mapping">맵핑</a>
+            <a class="opt" href="#mapping">맵핑</a>
     <a class="cta" href="#download">다운로드</a>
   </div>
 </div></nav>
@@ -105,7 +103,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <p class="lead">공연 영상, 프로그램 하나로.</p>
     <div class="btns">
       <a class="btn p" href="#download">다운로드</a>
-      <a class="btn s" href="#live">더 알아보기</a>
+      <a class="btn s" href="#mapping">더 알아보기</a>
     </div>
     <p class="meta">버전 0.17.1 · Windows 10/11 · macOS 13 이상 (Apple Silicon)</p>
   </div>
@@ -134,41 +132,6 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
         <h3>맵핑</h3>
         <p>무대와 건물에 맞춰 변형.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="live" style="background:var(--panel)">
-  <div class="wrap">
-    <p class="eyebrow">라이브</p>
-    <h2>Space 한 번에 다음 큐.</h2>
-    <div class="split">
-      <div class="txt">
-        <ul class="list">
-          <li><strong>레이어 × 컬럼 그리드</strong><span>누르면 바로 송출.</span></li>
-          <li><strong>클립마다 자기 전환</strong><span>디졸브 · Gradient Wipe.</span></li>
-          <li><strong>큐 목록</strong><span>진행 게이지와 총 길이.</span></li>
-          <li><strong>현장용 버튼</strong><span>BLACK · FREEZE · MIDI.</span></li>
-        </ul>
-      </div>
-      <div class="frame"><img src="shot-live.jpg" alt="라이브 그리드와 큐 목록" width="1600" height="960" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
-<section id="edit">
-  <div class="wrap">
-    <p class="eyebrow">편집</p>
-    <h2>익숙한 방식 그대로.</h2>
-    <div class="split rev">
-      <div class="txt">
-        <ul class="list">
-          <li><strong>타임라인</strong><span>프리미어와 같은 손 감각.</span></li>
-          <li><strong>키프레임</strong><span>Easy Ease · Hold.</span></li>
-          <li><strong>효과</strong><span>색 보정 · 키 · 글로우 · 트레일.</span></li>
-        </ul>
-      </div>
-      <div class="frame"><img src="shot-edit.jpg" alt="편집 화면: 효과 컨트롤, 프로그램 모니터, 타임라인" width="1600" height="960" loading="lazy"></div>
     </div>
   </div>
 </section>
