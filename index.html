@@ -226,18 +226,26 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 </div></footer>
 <script>
 {
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && true) {
     const els = document.querySelectorAll('section .eyebrow, section h2, section .sub, section .frame, section .card, .req');
-    const io = new IntersectionObserver((es) => {
-      for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-    els.forEach((el, i) => {
+    const list = [];
+    els.forEach((el) => {
       el.classList.add('rv');
-      // 같은 줄의 카드는 살짝 차례로
       const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
       if (el.classList.contains('card')) el.style.transitionDelay = (sib * 0.12) + 's';
-      io.observe(el);
+      list.push(el);
     });
+    // 화면 아래쪽 90% 안으로 들어오면 올라오며 나타남 (스크롤 · 크기 바뀜 · 처음)
+    const check = () => {
+      const h = innerHeight || document.documentElement.clientHeight;
+      for (let i = list.length - 1; i >= 0; i--) {
+        if (list[i].getBoundingClientRect().top < h * 0.9) { list[i].classList.add('in'); list.splice(i, 1); }
+      }
+    };
+    addEventListener('scroll', check, { passive: true });
+    addEventListener('resize', check);
+    requestAnimationFrame(check);
+    setTimeout(check, 300);
     // 대표 화면: 스크롤하면 살짝 커지며 내려옴
     const shot = document.querySelector('.stage .shot');
     if (shot) {
