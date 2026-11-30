@@ -238,6 +238,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     // 화면 아래쪽 90% 안으로 들어오면 올라오며 나타남 (스크롤 · 크기 바뀜 · 처음)
     const check = () => {
       const h = innerHeight || document.documentElement.clientHeight;
+      if (!h) { list.forEach(e => e.classList.add('in')); list.length = 0; return; }
       for (let i = list.length - 1; i >= 0; i--) {
         if (list[i].getBoundingClientRect().top < h * 0.9) { list[i].classList.add('in'); list.splice(i, 1); }
       }
@@ -246,6 +247,8 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     addEventListener('resize', check);
     requestAnimationFrame(check);
     setTimeout(check, 300);
+    // 안전장치: 혹시 판단이 안 되면 4초 뒤 전부 표시
+    setTimeout(() => { if (!scrollY) return; list.forEach(e => e.classList.add('in')); list.length = 0; }, 4000);
     // 대표 화면: 스크롤하면 살짝 커지며 내려옴
     const shot = document.querySelector('.stage .shot');
     if (shot) {
