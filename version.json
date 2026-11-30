@@ -1,6 +1,6 @@
 {
-  "version": "0.18.0",
+  "version": "0.18.1",
   "url": "https://hyperstage-kr.github.io/hypergrid/",
   "macUrl": "https://hyperstage-kr.github.io/hypergrid/",
-  "notes": "이름이 HYPERGRID로 바뀌었어요 · 레이어/덱 이름 언어 맞춤 · 안정성 개선"
+  "notes": "안정성 개선"
 }
