@@ -1,6 +1,6 @@
 {
-  "version": "0.17.1",
+  "version": "0.18.0",
   "url": "https://hyperstage-kr.github.io/hypergrid/",
   "macUrl": "https://hyperstage-kr.github.io/hypergrid/",
-  "notes": "끊김 줄이기: 다음 큐 미리 준비, DXV 를 그래픽카드로 바로, 끊김 원인 표시"
+  "notes": "이름이 HYPERGRID로 바뀌었어요 · 레이어/덱 이름 언어 맞춤 · 안정성 개선"
 }
