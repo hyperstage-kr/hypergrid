@@ -86,6 +86,9 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 @media(max-width:900px){.gens{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.split,.split.rev{grid-template-columns:minmax(0,1fr)}.split.rev .txt{order:0}.trio,.dl{grid-template-columns:minmax(0,1fr)}.req{grid-template-columns:minmax(0,1fr)}nav .links a.opt{display:none}}
 @media(max-width:480px){.gens{grid-template-columns:repeat(2,minmax(0,1fr))}nav .links{gap:14px}}
+.rv{opacity:0;transform:translateY(48px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -108,7 +111,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <p class="meta">버전 0.17.1 · Windows 10/11 · macOS 13 이상 (Apple Silicon)</p>
   </div>
   <div class="stage">
-    <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="shot-live.jpg?v=9" alt="HYPERGRID 라이브 화면: 레이어와 컬럼 그리드, 큐 목록, 컴포지션 미리보기, 라이브 타임라인" width="1920" height="1056"></div>
+    <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="shot-live.jpg?v=10" alt="HYPERGRID 라이브 화면: 레이어와 컬럼 그리드, 큐 목록, 컴포지션 미리보기, 라이브 타임라인" width="1920" height="1056"></div>
   </div>
 </header>
 
@@ -139,7 +142,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   <div class="wrap">
     <p class="eyebrow">라이브</p>
     <h2>큐 하나하나,<br>손쉽게.</h2>
-    <div class="frame" style="margin-top:48px"><img src="shot-grid.jpg?v=9" alt="라이브 그리드와 큐 목록" width="1920" height="470" loading="lazy"></div>
+    <div class="frame" style="margin-top:48px"><img src="shot-grid.jpg?v=10" alt="라이브 그리드와 큐 목록" width="1920" height="470" loading="lazy"></div>
   </div>
 </section>
 
@@ -147,7 +150,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   <div class="wrap">
     <p class="eyebrow">편집</p>
     <h2>익숙한 방식,<br>그대로.</h2>
-    <div class="frame" style="margin-top:48px"><img src="shot-edit.jpg?v=9" alt="편집 화면" width="1920" height="1056" loading="lazy"></div>
+    <div class="frame" style="margin-top:48px"><img src="shot-edit.jpg?v=10" alt="편집 화면" width="1920" height="1056" loading="lazy"></div>
   </div>
 </section>
 
@@ -221,5 +224,31 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   <span>© 2026 HYPERSTAGE. HYPERGRID.</span>
   <span>베타 버전</span>
 </div></footer>
+<script>
+{
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const els = document.querySelectorAll('section .eyebrow, section h2, section .sub, section .frame, section .card, .req');
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    els.forEach((el, i) => {
+      el.classList.add('rv');
+      // 같은 줄의 카드는 살짝 차례로
+      const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+      if (el.classList.contains('card')) el.style.transitionDelay = (sib * 0.12) + 's';
+      io.observe(el);
+    });
+    // 대표 화면: 스크롤하면 살짝 커지며 내려옴
+    const shot = document.querySelector('.stage .shot');
+    if (shot) {
+      const onScroll = () => {
+        const y = Math.min(window.scrollY, 600);
+        shot.style.transform = 'translateY(' + (y * 0.12) + 'px) scale(' + (1 + y * 0.00008) + ')';
+      };
+      addEventListener('scroll', onScroll, { passive: true });
+    }
+  }
+}
+</script>
 </body>
 </html>
